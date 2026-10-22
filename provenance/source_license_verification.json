@@ -1,0 +1,15 @@
+{
+  "source": "https://api.figshare.com/v2/articles/30533120",
+  "dataset_doi": "10.6084/m9.figshare.30533120.v1",
+  "license": {
+    "value": 1,
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "local_manifest_md5": "de0b43fee311db0a823f2849c7c64d77",
+  "official_manifest_md5": "de0b43fee311db0a823f2849c7c64d77",
+  "source_files_verified": 15586,
+  "failures": [],
+  "checked_date": "2026-10-21",
+  "caveat": "Provider-stated license; not a legal determination of upstream ownership."
+}
