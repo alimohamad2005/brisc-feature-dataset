@@ -1,0 +1,25 @@
+{
+  "reviewed_image_count": 50,
+  "feature_families_reviewed": 9,
+  "overall_result": "All nine feature families and their presented calculations approved",
+  "reviewers": [
+    {
+      "name_fa": "دکتر رضا مسیبت",
+      "specialty_fa": "فوق تخصص غدد و سرطان"
+    },
+    {
+      "name_fa": "دکتر مهری فراهانی",
+      "specialty_fa": "فوق تخصص غدد و سرطان"
+    }
+  ],
+  "review_date": "2026-10-10",
+  "date_basis": "Project owner reported twelve days before 2026-10-22",
+  "recorded_date": "2026-10-22",
+  "information_source": "Direct report by project owner",
+  "record_level": "aggregate",
+  "sample_ids_supplied": false,
+  "individual_decision_files_received": false,
+  "independent_reading_design_established": false,
+  "diagnostic_accuracy_estimated": false,
+  "note": "50 denotes the reported image set, not 50 per reader or 100 independent images. No fabricated individual decisions, signatures, agreement coefficients or acceptance-rate estimates."
+}
