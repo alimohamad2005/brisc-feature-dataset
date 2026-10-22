@@ -48,7 +48,7 @@ Stability was assessed on 360 unique images, sampled across tumor class and imag
 
 Engineered descriptors, classical image appearance and their fusion were assessed with histogram gradient boosting and random forest classifiers. All modes used the same fixed training/test images and five training-only folds. Fitted imputation, categorical encoding and image PCA were contained within training cross-validation. Image appearance used whole-image and supplied-mask ROI HOG/intensity representations with 64 training-fitted PCA components. Model settings were selected using training-CV macro-F1 and locked before each current test inference.
 
-The test had already been inspected in earlier project experiments; these are exploratory demonstrations on a reused image-level test. Paired bootstrap intervals use 2,000 image resamples stratified by true class, condition on fixed fitted models and exclude patient clustering and model-training uncertainty. Multiple-comparison correction was not applied. No LLM was used and no external cohort was evaluated.
+The test had already been inspected in earlier project experiments; these are exploratory demonstrations on a reused image-level test. Paired bootstrap intervals use 2,000 image resamples stratified by true class, condition on fixed fitted models and exclude patient clustering and model-training uncertainty. Multiple-comparison correction was not applied. No LLM inference was used for image interpretation, descriptor calculation or tumor classification; no external cohort was evaluated.
 
 ### Ethics and secondary use
 
@@ -97,7 +97,7 @@ Source BRISC data are available at https://doi.org/10.6084/m9.figshare.30533120.
 
 ## Code Availability
 
-The duplicate-handling and feature-extraction pipeline, definitions, dependency pins and reproducibility snapshot accompany the private project repository. [Insert verified repository URL and immutable release identifier after upload.]
+The duplicate-handling and feature-extraction pipeline, definitions, dependency pins and reproducibility snapshot are maintained at https://github.com/alimohamad2005/brisc-feature-dataset during preparation. The repository is private. An immutable release identifier and any required archival record should be added before submission.
 
 ## References
 
