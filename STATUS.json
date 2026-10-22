@@ -1,0 +1,16 @@
+{
+  "prepared_date": "2026-10-22",
+  "target_owner": "alimohamad2005",
+  "requested_visibility": "private",
+  "external_validation": "deferred_not_performed",
+  "llm": "not_used",
+  "clinical_review": {
+    "images": 50,
+    "families": 9,
+    "result": "approved",
+    "date": "2026-10-10",
+    "source": "project_owner_report"
+  },
+  "manuscript": "Scientific Data Data Descriptor framework; author/ethics/funding/repository fields remain to complete",
+  "repository_url": "https://github.com/alimohamad2005/brisc-feature-dataset"
+}
