@@ -1,0 +1,29 @@
+{
+  "n_images": 360,
+  "seed": 20261012,
+  "selection": "Equal allocation by three source tumor classes and three planes; exact-image-unique clean cohort",
+  "patient_ids_available": false,
+  "scenarios": [
+    "mask_erode_1px",
+    "mask_dilate_1px",
+    "noise_sigma2",
+    "noise_sigma5",
+    "gain_0.9",
+    "gain_1.1_clipped",
+    "offset_10_clipped"
+  ],
+  "noise_repeats_per_image": 3,
+  "noise_clipped_to_0_255": true,
+  "noise_sigma_units": "JPEG grayscale units",
+  "mask_morphology": "3x3 square; one iteration; border background",
+  "brightness_gain": [
+    0.9,
+    1.1
+  ],
+  "brightness_offset": 10,
+  "foreground_reference": "Recomputed for each main perturbation; separate fixed-ROI algebraic controls",
+  "bootstrap_replicates": 1000,
+  "bootstrap_unit": "image; noise repeats not treated as independent images",
+  "relative_error": "2*abs(perturbed-baseline)/(abs(perturbed)+abs(baseline)); zero if both zero; unstable near zero; no clinical pass cutoff",
+  "elapsed_seconds": 5.818161249160767
+}
