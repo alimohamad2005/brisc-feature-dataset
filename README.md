@@ -4,7 +4,7 @@
 
 A reproducible descriptor extension of the public BRISC brain tumor MRI dataset. This repository brings together the curated measurement tables, duplicate-handling pipeline, feature extraction code, validation records and a manuscript framework for a Data Descriptor.
 
-[راهنمای فارسی](README.fa.md) · [Manuscript](manuscript/DATA_DESCRIPTOR.md) · [Column definitions](pipeline/columns.json) · [Clinical review](clinical_review/REVIEW_RECORD_FA.md)
+[راهنمای فارسی](README.fa.md) · [Manuscript](manuscript/DATA_DESCRIPTOR.md) · [Column definitions](pipeline/columns.json) · [Clinical review](clinical_review/REVIEW_RECORD_FA.md) · [English captions](captions/representative-18/)
 
 | Curated images | Training | Test | Feature families | Algorithms |
 |---:|---:|---:|---:|---:|
@@ -18,6 +18,10 @@ A reproducible descriptor extension of the public BRISC brain tumor MRI dataset.
 - Blank numeric cells represent undefined measurements. Fit imputation and any learned preprocessing on training data only. The sector code is categorical, not ordinal; its mapping and units are in [columns.json](pipeline/columns.json).
 
 The 18-column summary was selected for interpretability, not by choosing high-performing test results. It is not the earlier 27-output algorithm-A benchmark.
+
+## English captions
+
+The [caption release](captions/representative-18/) provides two captions per retained image (9,100 total), with 4,550 each from [Gemma E4B](captions/representative-18/gemma-e4b.jsonl.gz) and [Qwen 4B](captions/representative-18/qwen-4b.jsonl.gz). Each caption covers all nine feature families using one predefined representative measurement from each of the 18 algorithms. The models produce sentence frames under a restricted grammar; the renderer inserts and verifies exact source values. Join the compressed JSON Lines files to either feature table on `sample_id`. The [comparison](captions/representative-18/comparison.json) summarizes coverage and wording. Captions supplement the numeric tables and carry no clinical interpretation.
 
 ## Run the pipeline
 
@@ -64,7 +68,7 @@ Numerical verification covered 3,551 checks without a final failure. Perturbatio
 
 ![Two classifier comparison](figures/two_classifiers.png)
 
-These experiments use the same 3,797 training images, five training-only CV folds and 753 test images. Image appearance means whole-image plus supplied-mask ROI HOG/intensity representations followed by training-only PCA64. Fusion improved macro-F1 within both classifiers; descriptor-only versus image-only differences were inconclusive. Paired 95% image-bootstrap intervals are exploratory, conditional on fitted models, and not multiplicity-adjusted. The test had already been inspected, patient IDs are unavailable, and no independent external cohort was evaluated. No LLM component is used.
+These experiments use the same 3,797 training images, five training-only CV folds and 753 test images. Image appearance means whole-image plus supplied-mask ROI HOG/intensity representations followed by training-only PCA64. Fusion improved macro-F1 within both classifiers; descriptor-only versus image-only differences were inconclusive. Paired 95% image-bootstrap intervals are exploratory, conditional on fitted models, and not multiplicity-adjusted. The test had already been inspected, patient IDs are unavailable, and no independent external cohort was evaluated. The classification benchmarks do not use LLMs or captions.
 
 The full frozen benchmark scripts, inputs, folds and provenance are in [reproducibility/experiment_snapshot.zip](reproducibility/experiment_snapshot.zip). Its historical protocol statements are preserved. Use the original unencoded sector value in that snapshot when reproducing the benchmarks, rather than silently substituting the encoded sharing table. A compact sharing table and a frozen experiment input are intentionally distinguished.
 
@@ -77,6 +81,7 @@ The project owner reports that Dr رضا مسیبت and Dr مهری فراهان
 ```text
 pipeline/          Runnable duplicate and descriptor extraction code
 data/              Final 18- and 72-measurement sharing tables
+captions/          Paired English captions, comparison and generation code
 metadata/          Definitions, source pairing audit and frozen training folds
 validation/        Numerical and perturbation records
 benchmarks/        Six input/classifier conditions and paired comparisons
