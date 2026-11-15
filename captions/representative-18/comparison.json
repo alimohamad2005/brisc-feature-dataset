@@ -1,0 +1,68 @@
+{
+  "sample_ids_matched": 4550,
+  "captions_exactly_equal": 0,
+  "captions_different_in_wording": 4550,
+  "models": {
+    "brisc-gemma-e4b": {
+      "captions": 4550,
+      "valid_complete_captions": 4550,
+      "exact_representative_values": 81900,
+      "distinct_sentence_frames": 3,
+      "mean_word_count": 102.0,
+      "most_frequent_frames": [
+        [
+          "The descriptor profile records @A, @B, and @C. Further measurements describe @D, @E, and @F. The remaining measurements describe @G, @H, and @I.",
+          4540
+        ],
+        [
+          "The descriptor profile records @A, @B, and @C. Additional descriptors summarize @D, @E, and @F. The remaining measurements describe @G, @H, and @I.",
+          8
+        ],
+        [
+          "The computed profile includes @A, @B, and @C. Further measurements describe @D, @E, and @F. The remaining measurements describe @G, @H, and @I.",
+          2
+        ]
+      ],
+      "provenance": {
+        "model": "brisc-gemma-e4b",
+        "weights_sha256": "c7b97b7da242111681f12225102c5310774966be6cfbb80bc973fd16488d8dd9",
+        "input_sha256": "3a3e5bcddca259acd6bd625ea582dbfc18b3ba12ba747c201390fac79a46d524",
+        "generator_sha256": "9a3f7756f017e6336645774dfbfd75aecde145cfda051e0ce8b76327f3ee58a6",
+        "families": 9,
+        "algorithm_representatives": 18
+      },
+      "output_sha256": "5fa784435d6e1e689adb25d45c7523f98c80608ded44944b30c3c26f731c6923"
+    },
+    "brisc-qwen4": {
+      "captions": 4550,
+      "valid_complete_captions": 4550,
+      "exact_representative_values": 81900,
+      "distinct_sentence_frames": 3,
+      "mean_word_count": 102.96901098901098,
+      "most_frequent_frames": [
+        [
+          "The descriptor profile records @A, @B, and @C. The profile also records @D, @E, and @F. The profile additionally records @G, @H, and @I.",
+          4406
+        ],
+        [
+          "The measurements describe @A, @B, and @C. The profile also records @D, @E, and @F. The remaining measurements describe @G, @H, and @I.",
+          141
+        ],
+        [
+          "The computed profile includes @A, @B, and @C. The profile also records @D, @E, and @F. The remaining measurements describe @G, @H, and @I.",
+          3
+        ]
+      ],
+      "provenance": {
+        "model": "brisc-qwen4",
+        "weights_sha256": "b4669f01c6936c3899f6e48e8af222a7975f6ec07e0aaeb3c248b06b6941eaac",
+        "input_sha256": "3a3e5bcddca259acd6bd625ea582dbfc18b3ba12ba747c201390fac79a46d524",
+        "generator_sha256": "9a3f7756f017e6336645774dfbfd75aecde145cfda051e0ce8b76327f3ee58a6",
+        "families": 9,
+        "algorithm_representatives": 18
+      },
+      "output_sha256": "ad52d1ebf24a5031f4b7685fb017bd977f23db887c03cf5ad532e3c0a069ad1c"
+    }
+  },
+  "interpretation": "Both models used restricted sentence framing; exact values were inserted and verified by code. Coverage is a pipeline guarantee, not an independent test of free-text model factuality or clinical validity."
+}
