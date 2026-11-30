@@ -2,7 +2,7 @@
 
 # BRISC 2: A Quantitative Descriptor Dataset for Brain Tumor Analysis Using Magnetic Resonance Imaging
 
-BRISC 2 is an image-level quantitative descriptor resource derived from contrast-enhanced T1-weighted brain MRI scans and tumor masks. It provides reproducible, two-dimensional, pixel-based measurements across nine descriptor families and 18 algorithms. The public data release is hosted on Kaggle as **BRISC 2027**.
+BRISC 2 is an image-level quantitative descriptor resource derived from contrast-enhanced T1-weighted brain MRI scans and tumor masks. It provides reproducible, two-dimensional, pixel-based measurements across nine descriptor families and 18 algorithms. The public data release is hosted on Kaggle as [**BRISC 2027**](https://www.kaggle.com/datasets/briscdataset/brisc2027).
 
 | Curated image–mask pairs | Training | Test | Descriptor families | Algorithms | Full outputs | Compact outputs |
 |---:|---:|---:|---:|---:|---:|---:|
