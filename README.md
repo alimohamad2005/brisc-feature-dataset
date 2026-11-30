@@ -6,7 +6,7 @@ A reproducible descriptor extension of the public BRISC brain tumor MRI dataset.
 
 [راهنمای فارسی](README.fa.md) · [Manuscript](manuscript/DATA_DESCRIPTOR.md) · [Column definitions](pipeline/columns.json) · [Clinical review](clinical_review/REVIEW_RECORD_FA.md) · [English captions](captions/representative-18/)
 
-| Curated images | Training | Test | Feature families | Algorithms |
+| Curated images | Training | Test | Feature families | Algorithms | 
 |---:|---:|---:|---:|---:|
 | 4,550 | 3,797 | 753 | 9 | 18 |
 
