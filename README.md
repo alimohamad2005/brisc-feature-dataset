@@ -171,10 +171,10 @@ If you use BRISC 2 or its derived measurements, cite the BRISC 2 manuscript once
 
 3. **Original BRISC 2025 dataset (Kaggle)**  
    *BRISC 2025: Annotated Dataset for Brain Tumor Image Segmentation and Classification*.  
-   [Kaggle DOI: 10.34740/kaggle/ds/7632487](https://doi.org/10.34740/kaggle/ds/7632487)
+   [DOI: 10.34740/kaggle/ds/7632487](https://doi.org/10.34740/kaggle/ds/7632487)
 
 4. **Original BRISC dataset (Figshare)**  
-   [Figshare DOI: 10.6084/m9.figshare.30533120.v1](https://doi.org/10.6084/m9.figshare.30533120.v1)  
+   [DOI: 10.6084/m9.figshare.30533120.v1](https://doi.org/10.6084/m9.figshare.30533120.v1)  
    The original BRISC 2025 images and masks can also be downloaded from this Figshare record.
 
 The updated image files are available from the **BRISC 2027 Kaggle release** listed above. The BRISC 2025 Kaggle and Figshare records are retained as references to the original source dataset and as an alternative download route for the original images and masks.
