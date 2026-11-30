@@ -1,44 +1,42 @@
 [
   {
     "feature_id": "F02",
-    "feature_name_en": "Image-space location",
-    "feature_name_fa": "موقعیت نسبی ضایعه در تصویر",
-    "feature_description_fa": "مختصات و جهت نسبی مرکز تومور در همان برش؛ این خروجی نام لوب یا ساختار آناتومیک نیست.",
+    "feature_name": "Image-space location",
+    "feature_description": "The coordinates and relative direction of the tumor center within the same slice; this output does not identify a lobe or anatomical structure.",
     "algorithm_id": "F02_A",
     "level": "Simple",
-    "algorithm_name_en": "Normalized binary-mask centroid",
-    "algorithm_description_fa": "میانگین مختصات تمام پیکسل‌های ماسک محاسبه و نسبت به عرض و ارتفاع تصویر نرمال می‌شود.",
+    "algorithm_name": "Normalized binary-mask centroid",
+    "algorithm_description": "The mean coordinates of all mask pixels are calculated and normalized by the image width and height.",
     "output_columns": [
       "F02_A_centroid_x_norm",
       "F02_A_centroid_y_norm",
       "F02_A_sector"
     ],
-    "evaluation_method_fa": "آزمون تحلیلی روی مستطیل با مرکز معلوم؛ خطای مختصات نرمال‌شده باید عملاً صفر باشد.",
-    "pseudocode_en": [
+    "evaluation_method": "An analytical test is performed on a rectangle with a known center; the normalized coordinate error should be effectively zero.",
+    "pseudocode": [
       "INPUT image dimensions (H, W) and binary tumor mask M",
       "P <- coordinates of all pixels for which M = 1",
       "(cy, cx) <- arithmetic mean of P",
       "RETURN (cx / W, cy / H) and the corresponding image quadrant"
     ],
-    "validity_scope_fa": "موقعیت دوبعدی در فضای تصویر؛ برای نام‌گذاری لوب به atlas registration نیاز است."
+    "validity_scope": "Two-dimensional location in image space; atlas registration is required for lobe labeling."
   },
   {
     "feature_id": "F02",
-    "feature_name_en": "Image-space location",
-    "feature_name_fa": "موقعیت نسبی ضایعه در تصویر",
-    "feature_description_fa": "مختصات و جهت نسبی مرکز تومور در همان برش؛ این خروجی نام لوب یا ساختار آناتومیک نیست.",
+    "feature_name": "Image-space location",
+    "feature_description": "The coordinates and relative direction of the tumor center within the same slice; this output does not identify a lobe or anatomical structure.",
     "algorithm_id": "F02_B",
     "level": "Advanced",
-    "algorithm_name_en": "Robust symmetry-aware spatial descriptor",
-    "algorithm_description_fa": "میانه مختصات تومور همراه با فاصله از خط میانی و فاصله شعاعی از مرکز ماسک مغز محاسبه می‌شود.",
+    "algorithm_name": "Robust symmetry-aware spatial descriptor",
+    "algorithm_description": "The median tumor coordinates are calculated along with the distance from the midline and the radial distance from the center of the brain mask.",
     "output_columns": [
       "F02_B_median_x_norm",
       "F02_B_median_y_norm",
       "F02_B_midline_distance_norm",
       "F02_B_radial_distance_norm"
     ],
-    "evaluation_method_fa": "پایداری در برابر فرسایش/اتساع یک‌پیکسلی ماسک با میانه جابه‌جایی مرکز نرمال‌شده ارزیابی می‌شود.",
-    "pseudocode_en": [
+    "evaluation_method": "Robustness to one-pixel mask erosion/dilation is evaluated using the median displacement of the normalized center.",
+    "pseudocode": [
       "INPUT binary tumor mask M and estimated brain mask B",
       "(ty, tx) <- component-wise median of tumor coordinates",
       "(by, bx) <- centroid of B",
@@ -46,39 +44,37 @@
       "d_rad <- EuclideanDistance((ty, tx), (by, bx)) / brainEquivalentRadius",
       "RETURN robust coordinates, d_mid, and d_rad"
     ],
-    "validity_scope_fa": "توصیف‌گر مکانی مقاوم در همان برش؛ جایگزین برچسب آناتومیک نیست."
+    "validity_scope": "A robust spatial descriptor within the same slice; it is not a substitute for an anatomical label."
   },
   {
     "feature_id": "F03",
-    "feature_name_en": "Size",
-    "feature_name_fa": "اندازه",
-    "feature_description_fa": "وسعت دوبعدی تومور بر حسب پیکسل و قطرهای هندسی در برش موجود.",
+    "feature_name": "Size",
+    "feature_description": "The two-dimensional extent of the tumor in pixels and its geometric diameters in the available slice.",
     "algorithm_id": "F03_A",
     "level": "Simple",
-    "algorithm_name_en": "Reference-mask pixel area",
-    "algorithm_description_fa": "تعداد دقیق پیکسل‌های مثبت ماسک و سهم آن از ماسک تخمینی مغز گزارش می‌شود.",
+    "algorithm_name": "Reference-mask pixel area",
+    "algorithm_description": "The exact number of positive mask pixels and their proportion relative to the estimated brain mask are reported.",
     "output_columns": [
       "F03_A_area_px2",
       "F03_A_brain_area_fraction"
     ],
-    "evaluation_method_fa": "آزمون شمارش پیکسل روی phantom با مساحت معلوم؛ خطای مطلق مورد انتظار صفر است.",
-    "pseudocode_en": [
+    "evaluation_method": "Pixel counting is tested on a phantom with a known area; the expected absolute error is zero.",
+    "pseudocode": [
       "INPUT binary tumor mask M and brain mask B",
       "area <- SUM(M)",
       "relativeArea <- area / SUM(B)",
       "RETURN area and relativeArea"
     ],
-    "validity_scope_fa": "اندازه دوبعدی پیکسلی؛ تبدیل به mm² بدون pixel spacing ممکن نیست."
+    "validity_scope": "Two-dimensional size in pixels; conversion to mm² is not possible without pixel spacing."
   },
   {
     "feature_id": "F03",
-    "feature_name_en": "Size",
-    "feature_name_fa": "اندازه",
-    "feature_description_fa": "وسعت دوبعدی تومور بر حسب پیکسل و قطرهای هندسی در برش موجود.",
+    "feature_name": "Size",
+    "feature_description": "The two-dimensional extent of the tumor in pixels and its geometric diameters in the available slice.",
     "algorithm_id": "F03_B",
     "level": "Advanced",
-    "algorithm_name_en": "Moment-based equivalent and principal diameters",
-    "algorithm_description_fa": "قطر معادل مساحت و طول محورهای اصلی از ممان‌های مرتبه دوم مختصات ROI به‌دست می‌آیند.",
+    "algorithm_name": "Moment-based equivalent and principal diameters",
+    "algorithm_description": "The area-equivalent diameter and the lengths of the principal axes are derived from the second-order moments of the ROI coordinates.",
     "output_columns": [
       "F03_B_equivalent_diameter_px",
       "F03_B_major_axis_px",
@@ -86,8 +82,8 @@
       "F03_B_bbox_width_px",
       "F03_B_bbox_height_px"
     ],
-    "evaluation_method_fa": "خطای نسبی قطر معادل روی دایره دیجیتال با قطر معلوم و پایداری دوران ۹۰ درجه سنجیده می‌شود.",
-    "pseudocode_en": [
+    "evaluation_method": "The relative error of the equivalent diameter is measured on a digital circle with a known diameter, along with stability under 90-degree rotation.",
+    "pseudocode": [
       "INPUT coordinates P of the binary tumor mask",
       "area <- number of points in P",
       "equivalentDiameter <- sqrt(4 * area / pi)",
@@ -96,25 +92,24 @@
       "majorAxis <- 4 * sqrt(lambda1); minorAxis <- 4 * sqrt(lambda2)",
       "RETURN equivalentDiameter, principal axes, and bounding-box dimensions"
     ],
-    "validity_scope_fa": "قطرهای دوبعدی بر حسب پیکسل؛ فاقد مقیاس فیزیکی و حجم سه‌بعدی است."
+    "validity_scope": "Two-dimensional diameters in pixels; physical scale and three-dimensional volume are not represented."
   },
   {
     "feature_id": "F04",
-    "feature_name_en": "Shape",
-    "feature_name_fa": "شکل",
-    "feature_description_fa": "توصیف هندسی فرم تومور مستقل از شدت سیگنال داخل آن.",
+    "feature_name": "Shape",
+    "feature_description": "A geometric description of tumor shape, independent of the signal intensity within the tumor.",
     "algorithm_id": "F04_A",
     "level": "Simple",
-    "algorithm_name_en": "Classical morphology descriptor",
-    "algorithm_description_fa": "دایروی‌بودن، کشیدگی، solidity و نسبت ابعاد از ماسک باینری محاسبه می‌شوند.",
+    "algorithm_name": "Classical morphology descriptor",
+    "algorithm_description": "Circularity, eccentricity, solidity, and aspect ratio are calculated from the binary mask.",
     "output_columns": [
       "F04_A_circularity",
       "F04_A_eccentricity",
       "F04_A_solidity",
       "F04_A_aspect_ratio"
     ],
-    "evaluation_method_fa": "اختلاف توصیف‌گر پیش و پس از دوران ۹۰ درجه روی phantom؛ مقدار نزدیک صفر نشان‌دهنده تکرارپذیری است.",
-    "pseudocode_en": [
+    "evaluation_method": "The descriptor difference before and after a 90-degree rotation is measured on a phantom; a value close to zero indicates repeatability.",
+    "pseudocode": [
       "INPUT binary tumor mask M",
       "area <- pixelCount(M); perimeter <- gridPerimeter(M)",
       "circularity <- 4 * pi * area / perimeter^2",
@@ -123,17 +118,16 @@
       "aspectRatio <- boundingBoxWidth / boundingBoxHeight",
       "RETURN the four-dimensional morphology descriptor"
     ],
-    "validity_scope_fa": "مورفولوژی دوبعدی معتبر نسبت به ماسک؛ تفسیر بالینی شکل نیازمند مطالعه جداگانه است."
+    "validity_scope": "Two-dimensional morphology is valid relative to the mask; clinical interpretation of shape requires a separate study."
   },
   {
     "feature_id": "F04",
-    "feature_name_en": "Shape",
-    "feature_name_fa": "شکل",
-    "feature_description_fa": "توصیف هندسی فرم تومور مستقل از شدت سیگنال داخل آن.",
+    "feature_name": "Shape",
+    "feature_description": "A geometric description of tumor shape, independent of the signal intensity within the tumor.",
     "algorithm_id": "F04_B",
     "level": "Advanced",
-    "algorithm_name_en": "Hu moments and radial Fourier descriptor",
-    "algorithm_description_fa": "هفت ممان Hu با امضای فوریه شعاع کانتور ترکیب می‌شوند تا شکل با حساسیت کمتر به انتقال و دوران توصیف شود.",
+    "algorithm_name": "Hu moments and radial Fourier descriptor",
+    "algorithm_description": "The seven Hu moments are combined with the Fourier signature of the contour radius to describe shape with reduced sensitivity to translation and rotation.",
     "output_columns": [
       "F04_B_hu1",
       "F04_B_hu2",
@@ -153,8 +147,8 @@
       "F04_B_fd9",
       "F04_B_fd10"
     ],
-    "evaluation_method_fa": "بیشینه اختلاف مطلق توصیف‌گر در دوران ۹۰ درجه و جابه‌جایی کنترل‌شده روی phantom اندازه‌گیری می‌شود.",
-    "pseudocode_en": [
+    "evaluation_method": "The maximum absolute descriptor difference is measured under 90-degree rotation and controlled translation on a phantom.",
+    "pseudocode": [
       "INPUT binary tumor mask M",
       "Compute normalized central moments eta_pq up to order three",
       "hu <- seven Hu moment invariants derived from eta_pq",
@@ -162,24 +156,23 @@
       "fd <- normalized magnitudes of the first ten Fourier coefficients of r(theta)",
       "RETURN log-scaled hu and fd"
     ],
-    "validity_scope_fa": "توصیف‌گر عددی شکل؛ برای طبقه‌بندی تشخیصی به مدل و برچسب مستقل نیاز دارد."
+    "validity_scope": "A numerical shape descriptor; diagnostic classification requires a model and independent labels."
   },
   {
     "feature_id": "F05",
-    "feature_name_en": "Margins",
-    "feature_name_fa": "حاشیه و مرز",
-    "feature_description_fa": "تیزی و ناهمگنی مرز تومور در تصویر T1 همراه با پیچیدگی هندسی کانتور.",
+    "feature_name": "Margins",
+    "feature_description": "The sharpness and heterogeneity of the tumor boundary in the T1 image, together with the geometric complexity of the contour.",
     "algorithm_id": "F05_A",
     "level": "Simple",
-    "algorithm_name_en": "Boundary gradient sharpness and contour roughness",
-    "algorithm_description_fa": "میانگین و ضریب تغییرات گرادیان شدت روی مرز همراه با roughness هندسی گزارش می‌شود.",
+    "algorithm_name": "Boundary gradient sharpness and contour roughness",
+    "algorithm_description": "The mean and coefficient of variation of the intensity gradient along the boundary are reported together with geometric roughness.",
     "output_columns": [
       "F05_A_boundary_gradient_mean",
       "F05_A_boundary_gradient_cv",
       "F05_A_roughness"
     ],
-    "evaluation_method_fa": "Spearman بین مقدار اصلی و تصویر دارای نویز گاوسی خفیف روی نمونه طبقه‌بندی‌شده؛ همچنین پوشش خروجی روی کل دیتاست.",
-    "pseudocode_en": [
+    "evaluation_method": "Spearman correlation between the original value and the value from a mildly Gaussian-noise-corrupted image is evaluated on a stratified sample; output coverage across the full dataset is also assessed.",
+    "pseudocode": [
       "INPUT T1 image I and binary mask M",
       "G <- gradientMagnitude(I)",
       "C <- one-pixel inner boundary of M",
@@ -188,23 +181,22 @@
       "roughness <- gridPerimeter(M) / circumferenceOfEqualAreaCircle(M)",
       "RETURN sharpness, gradientCV, and roughness"
     ],
-    "validity_scope_fa": "شاخص مهندسی مرز؛ برچسب infiltrative یا well-circumscribed محسوب نمی‌شود."
+    "validity_scope": "An engineering boundary metric; it should not be interpreted as an infiltrative or well-circumscribed label."
   },
   {
     "feature_id": "F05",
-    "feature_name_en": "Margins",
-    "feature_name_fa": "حاشیه و مرز",
-    "feature_description_fa": "تیزی و ناهمگنی مرز تومور در تصویر T1 همراه با پیچیدگی هندسی کانتور.",
+    "feature_name": "Margins",
+    "feature_description": "The sharpness and heterogeneity of the tumor boundary in the T1 image, together with the geometric complexity of the contour.",
     "algorithm_id": "F05_B",
     "level": "Advanced",
-    "algorithm_name_en": "Multi-scale boundary heterogeneity",
-    "algorithm_description_fa": "ناهمگنی گرادیان مرز پس از هموارسازی گاوسی در سه مقیاس ترکیب می‌شود.",
+    "algorithm_name": "Multi-scale boundary heterogeneity",
+    "algorithm_description": "Boundary-gradient heterogeneity is combined after Gaussian smoothing at three scales.",
     "output_columns": [
       "F05_B_multiscale_gradient_heterogeneity",
       "F05_B_multiscale_gradient_mean"
     ],
-    "evaluation_method_fa": "پایداری رتبه‌ای در نویز خفیف و توافق Spearman با شاخص ساده boundary-gradient CV روی همه نمونه‌ها.",
-    "pseudocode_en": [
+    "evaluation_method": "Rank stability under mild noise and Spearman agreement with the simple boundary-gradient CV measure are evaluated across all samples.",
+    "pseudocode": [
       "INPUT T1 image I, tumor boundary C, and scales S = {1, 2, 4}",
       "FOR each sigma in S",
       "    Is <- GaussianFilter(I, sigma)",
@@ -213,17 +205,16 @@
       "END FOR",
       "RETURN MEAN(hs) and MEAN(MEAN(gs))"
     ],
-    "validity_scope_fa": "ویژگی کمی چندمقیاسی؛ اعتبار طبقه‌بندی نوع margin نیازمند برچسب متخصص مستقل است."
+    "validity_scope": "A multiscale quantitative feature; validating margin-type classification requires independent expert labels."
   },
   {
     "feature_id": "F06",
-    "feature_name_en": "Composition",
-    "feature_name_fa": "ترکیب شدت و بافت",
-    "feature_description_fa": "توزیع شدت و الگوی بافتی درون ROI تومور بدون انتساب تشخیص بافت‌شناختی.",
+    "feature_name": "Composition",
+    "feature_description": "The intensity distribution and texture pattern within the tumor ROI, without assigning a histopathological diagnosis.",
     "algorithm_id": "F06_A",
     "level": "Simple",
-    "algorithm_name_en": "Intratumoral intensity quantiles and entropy",
-    "algorithm_description_fa": "صدک‌های شدت و entropy هیستوگرام داخل ماسک، ترکیب سیگنال ROI را خلاصه می‌کنند.",
+    "algorithm_name": "Intratumoral intensity quantiles and entropy",
+    "algorithm_description": "Intensity percentiles and histogram entropy within the mask summarize the signal composition of the ROI.",
     "output_columns": [
       "F06_A_p10",
       "F06_A_p25",
@@ -232,8 +223,8 @@
       "F06_A_p90",
       "F06_A_entropy"
     ],
-    "evaluation_method_fa": "پایداری Spearman میانه شدت تحت نویز کنترل‌شده و invariance رتبه‌ای تحت مقیاس‌دهی یکنواخت ارزیابی می‌شود.",
-    "pseudocode_en": [
+    "evaluation_method": "Spearman stability of the median intensity under controlled noise and rank invariance under uniform scaling are evaluated.",
+    "pseudocode": [
       "INPUT T1 image I and tumor mask M",
       "V <- intensities I[M = 1]",
       "Q <- percentiles(V, {10, 25, 50, 75, 90})",
@@ -241,17 +232,16 @@
       "entropy <- -SUM(P * log2(P))",
       "RETURN Q and entropy"
     ],
-    "validity_scope_fa": "ترکیب شدت T1 درون ROI؛ معادل ترکیب سلولی یا پاتولوژی نیست."
+    "validity_scope": "T1 intensity composition within the ROI; it is not equivalent to cellular composition or pathology."
   },
   {
     "feature_id": "F06",
-    "feature_name_en": "Composition",
-    "feature_name_fa": "ترکیب شدت و بافت",
-    "feature_description_fa": "توزیع شدت و الگوی بافتی درون ROI تومور بدون انتساب تشخیص بافت‌شناختی.",
+    "feature_name": "Composition",
+    "feature_description": "The intensity distribution and texture pattern within the tumor ROI, without assigning a histopathological diagnosis.",
     "algorithm_id": "F06_B",
     "level": "Advanced",
-    "algorithm_name_en": "Masked GLCM texture and deterministic intensity clustering",
-    "algorithm_description_fa": "چهار ویژگی GLCM در چند جهت با سهم سه خوشه شدتِ مرتب‌شده ترکیب می‌شوند.",
+    "algorithm_name": "Masked GLCM texture and deterministic intensity clustering",
+    "algorithm_description": "Four GLCM features across multiple directions are combined with the proportions of three intensity clusters ordered by their intensity centers.",
     "output_columns": [
       "F06_B_glcm_contrast",
       "F06_B_glcm_homogeneity",
@@ -261,8 +251,8 @@
       "F06_B_cluster2_fraction",
       "F06_B_cluster3_fraction"
     ],
-    "evaluation_method_fa": "پایداری GLCM و سهم خوشه‌ها تحت نویز خفیف، اجرای تکراری قطعی و پوشش داده ارزیابی می‌شود.",
-    "pseudocode_en": [
+    "evaluation_method": "GLCM stability and cluster proportions are evaluated under mild noise, repeated deterministic execution, and data-coverage checks.",
+    "pseudocode": [
       "INPUT T1 image I and tumor mask M",
       "Q <- quantize I into 16 gray levels",
       "GLCM <- accumulate valid intratumoral neighbor pairs in four directions",
@@ -271,49 +261,47 @@
       "fractions <- cluster proportions ordered by center intensity",
       "RETURN texture and fractions"
     ],
-    "validity_scope_fa": "رادیومیکس دوبعدی اکتشافی؛ به نرمال‌سازی و validation خارجی برای استفاده بالینی نیاز دارد."
+    "validity_scope": "Exploratory two-dimensional radiomics; normalization and external validation are required for clinical use."
   },
   {
     "feature_id": "F07",
-    "feature_name_en": "Internal architecture",
-    "feature_name_fa": "معماری داخلی",
-    "feature_description_fa": "تقسیم‌بندی درون‌توموری بر اساس شدت و واریانس موضعی برای سنجش ناهمگنی داخلی.",
+    "feature_name": "Internal architecture",
+    "feature_description": "Intratumoral partitioning based on intensity and local variance to assess internal heterogeneity.",
     "algorithm_id": "F07_A",
     "level": "Simple",
-    "algorithm_name_en": "Otsu dark-subregion analysis",
-    "algorithm_description_fa": "آستانه Otsu داخل ROI، سهم ناحیه کم‌سیگنال و تعداد اجزای معنادار آن را تعیین می‌کند.",
+    "algorithm_name": "Otsu dark-subregion analysis",
+    "algorithm_description": "The Otsu threshold within the ROI determines the proportion of the low-signal region and its number of meaningful connected components.",
     "output_columns": [
       "F07_A_dark_subregion_fraction",
       "F07_A_dark_subregion_count",
       "F07_A_otsu_threshold"
     ],
-    "evaluation_method_fa": "پایداری سهم ناحیه تاریک و توافق تعداد اجزا پس از افزودن نویز خفیف روی نمونه ارزیابی می‌شود.",
-    "pseudocode_en": [
+    "evaluation_method": "The stability of the dark-region proportion and the agreement in component counts are evaluated on a sample after the addition of mild noise.",
+    "pseudocode": [
       "INPUT T1 image I and tumor mask M",
       "t <- OtsuThreshold(I[M = 1])",
       "D <- (I <= t) AND M",
       "Remove components smaller than one percent of tumor area",
       "RETURN areaFraction(D), componentCount(D), and t"
     ],
-    "validity_scope_fa": "ناهمگنی شدت داخلی در T1؛ نام‌گذاری necrosis/cyst نیازمند توالی و مرجع دیگر است."
+    "validity_scope": "Internal intensity heterogeneity on T1; labeling a region as necrosis or a cyst requires another sequence and reference."
   },
   {
     "feature_id": "F07",
-    "feature_name_en": "Internal architecture",
-    "feature_name_fa": "معماری داخلی",
-    "feature_description_fa": "تقسیم‌بندی درون‌توموری بر اساس شدت و واریانس موضعی برای سنجش ناهمگنی داخلی.",
+    "feature_name": "Internal architecture",
+    "feature_description": "Intratumoral partitioning based on intensity and local variance to assess internal heterogeneity.",
     "algorithm_id": "F07_B",
     "level": "Advanced",
-    "algorithm_name_en": "Local-variance texture architecture",
-    "algorithm_description_fa": "واریانس موضعی ۵×۵ درون ROI خوشه‌بندی و entropy و سهم بافت غالب محاسبه می‌شود.",
+    "algorithm_name": "Local-variance texture architecture",
+    "algorithm_description": "The 5×5 local variance within the ROI is clustered, and the entropy and dominant-texture proportion are calculated.",
     "output_columns": [
       "F07_B_texture_cluster_entropy",
       "F07_B_dominant_texture_fraction",
       "F07_B_high_texture_component_count",
       "F07_B_local_variance_cv"
     ],
-    "evaluation_method_fa": "Spearman و خطای نسبی توصیف‌گر در تصویر دارای نویز خفیف و تکرارپذیری اجرای قطعی سنجیده می‌شود.",
-    "pseudocode_en": [
+    "evaluation_method": "Spearman correlation, relative descriptor error in a mildly noise-corrupted image, and repeatability under deterministic execution are assessed.",
+    "pseudocode": [
       "INPUT T1 image I and tumor mask M",
       "V <- localVariance(I, window = 5 x 5)",
       "labels <- deterministic three-cluster fit to V[M = 1]",
@@ -321,44 +309,42 @@
       "highTexture <- pixels assigned to the highest-variance cluster",
       "RETURN clusterEntropy, max(fractions), componentCount(highTexture), and CV(V)"
     ],
-    "validity_scope_fa": "معماری بافتی اکتشافی در یک برش؛ برچسب ساختار پاتولوژیک نیست."
+    "validity_scope": "Exploratory tissue architecture in a single slice; it is not a pathological-structure label."
   },
   {
     "feature_id": "F08",
-    "feature_name_en": "T1 signal characteristics",
-    "feature_name_fa": "ویژگی‌های سیگنال T1",
-    "feature_description_fa": "مقایسه شدت تومور با بافت غیرتوموری مغز در همان تصویر و همان مقیاس شدت.",
+    "feature_name": "T1 signal characteristics",
+    "feature_description": "Comparison of tumor intensity with non-tumor brain tissue in the same image and on the same intensity scale.",
     "algorithm_id": "F08_A",
     "level": "Simple",
-    "algorithm_name_en": "Tumor-to-brain mean T1 ratio",
-    "algorithm_description_fa": "میانگین شدت تومور بر میانگین بافت غیرتوموری ماسک مغز تقسیم می‌شود.",
+    "algorithm_name": "Tumor-to-brain mean T1 ratio",
+    "algorithm_description": "The mean tumor intensity is divided by the mean intensity of non-tumor tissue within the brain mask.",
     "output_columns": [
       "F08_A_tumor_brain_mean_ratio"
     ],
-    "evaluation_method_fa": "ناوردایی در برابر ضرب یکنواخت شدت و تحلیل حساسیت نسبت به ROI مرجع با فرسایش ماسک مغز.",
-    "pseudocode_en": [
+    "evaluation_method": "Invariance to uniform intensity multiplication and sensitivity to the reference ROI are assessed by eroding the brain mask.",
+    "pseudocode": [
       "INPUT T1 image I, tumor mask M, and brain mask B",
       "T <- I[M = 1]",
       "R <- I[(B = 1) AND (M = 0)]",
       "ratio <- MEAN(T) / MEAN(R)",
       "RETURN ratio"
     ],
-    "validity_scope_fa": "نسبت شدت T1 همان تصویر؛ enhancement واقعی بدون T1 پیش و پس از تزریق محاسبه نمی‌شود."
+    "validity_scope": "The T1 intensity ratio within the same image; true enhancement cannot be calculated without pre- and post-contrast T1 images."
   },
   {
     "feature_id": "F08",
-    "feature_name_en": "T1 signal characteristics",
-    "feature_name_fa": "ویژگی‌های سیگنال T1",
-    "feature_description_fa": "مقایسه شدت تومور با بافت غیرتوموری مغز در همان تصویر و همان مقیاس شدت.",
+    "feature_name": "T1 signal characteristics",
+    "feature_description": "Comparison of tumor intensity with non-tumor brain tissue in the same image and on the same intensity scale.",
     "algorithm_id": "F08_B",
     "level": "Advanced",
-    "algorithm_name_en": "Robust median-MAD T1 z-score",
-    "algorithm_description_fa": "اختلاف میانه تومور و مرجع با MAD مقاوم بافت غیرتوموری استاندارد می‌شود.",
+    "algorithm_name": "Robust median-MAD T1 z-score",
+    "algorithm_description": "The difference between the tumor and reference medians is standardized using the robust MAD of non-tumor tissue.",
     "output_columns": [
       "F08_B_robust_t1_z"
     ],
-    "evaluation_method_fa": "ناوردایی عددی در برابر تبدیل affine شدت و حساسیت به تغییر ROI مرجع گزارش می‌شود.",
-    "pseudocode_en": [
+    "evaluation_method": "Numerical invariance to affine intensity transformation and sensitivity to changes in the reference ROI are reported.",
+    "pseudocode": [
       "INPUT T1 image I, tumor mask M, and brain mask B",
       "T <- I[M = 1]; R <- I[(B = 1) AND (M = 0)]",
       "referenceMedian <- MEDIAN(R)",
@@ -366,44 +352,42 @@
       "z <- (MEDIAN(T) - referenceMedian) / (1.4826 * referenceMAD)",
       "RETURN z"
     ],
-    "validity_scope_fa": "نمره نرمال‌شده مقاوم T1؛ به‌تنهایی شدت enhancement یا تشخیص محسوب نمی‌شود."
+    "validity_scope": "A robust normalized T1 score; it does not, by itself, represent enhancement intensity or a diagnosis."
   },
   {
     "feature_id": "F19",
-    "feature_name_en": "Multiplicity",
-    "feature_name_fa": "تعدد کانون‌ها",
-    "feature_description_fa": "شمارش کانون‌های جدا یا قله‌های فاصله‌ای در ماسک مرجع همان برش.",
+    "feature_name": "Multiplicity",
+    "feature_description": "Counting separate foci or distance-map peaks in the reference mask of the same slice.",
     "algorithm_id": "F19_A",
     "level": "Simple",
-    "algorithm_name_en": "Connected-component lesion count",
-    "algorithm_description_fa": "اجزای متصل هشت‌همسایگی پس از حذف اجزای بسیار کوچک در ماسک شمارش می‌شوند.",
+    "algorithm_name": "Connected-component lesion count",
+    "algorithm_description": "Eight-connected components are counted in the mask after very small components are removed.",
     "output_columns": [
       "F19_A_component_count"
     ],
-    "evaluation_method_fa": "phantom شامل تعداد معلوم کانون‌های جدا؛ خطای مطلق شمارش باید صفر باشد.",
-    "pseudocode_en": [
+    "evaluation_method": "A phantom containing a known number of separate foci is used; the absolute counting error should be zero.",
+    "pseudocode": [
       "INPUT binary tumor mask M",
       "L <- eight-connected component labeling of M",
       "minimumArea <- max(3 pixels, 0.5 percent of total tumor area)",
       "count <- number of components in L with area >= minimumArea",
       "RETURN count"
     ],
-    "validity_scope_fa": "معتبر فقط نسبت به کامل‌بودن ماسک تمام کانون‌ها در همان برش."
+    "validity_scope": "Valid only to the extent that the mask contains all foci in the same slice."
   },
   {
     "feature_id": "F19",
-    "feature_name_en": "Multiplicity",
-    "feature_name_fa": "تعدد کانون‌ها",
-    "feature_description_fa": "شمارش کانون‌های جدا یا قله‌های فاصله‌ای در ماسک مرجع همان برش.",
+    "feature_name": "Multiplicity",
+    "feature_description": "Counting separate foci or distance-map peaks in the reference mask of the same slice.",
     "algorithm_id": "F19_B",
     "level": "Advanced",
-    "algorithm_name_en": "Distance-transform peak instance estimator",
-    "algorithm_description_fa": "قله‌های معتبر distance transform در هر جزء متصل برای جداسازی تقریبی کانون‌های چسبیده شمارش می‌شوند.",
+    "algorithm_name": "Distance-transform peak instance estimator",
+    "algorithm_description": "Valid distance-transform peaks in each connected component are counted to approximately separate adjacent foci.",
     "output_columns": [
       "F19_B_distance_peak_instance_count"
     ],
-    "evaluation_method_fa": "خطای شمارش روی phantom دو دایره چسبیده و MAE/درصد توافق با شمارش اجزای مرجع روی کل BRISC.",
-    "pseudocode_en": [
+    "evaluation_method": "Counting error is evaluated on a phantom containing two touching circles, and MAE/percentage agreement with the reference component count is assessed across the full BRISC dataset.",
+    "pseudocode": [
       "INPUT binary tumor mask M",
       "FOR each connected component C in M",
       "    D <- EuclideanDistanceTransform(C)",
@@ -413,12 +397,12 @@
       "END FOR",
       "RETURN instanceCount"
     ],
-    "validity_scope_fa": "برآورد اکتشافی instance در یک برش؛ ground truth واقعی instance در BRISC موجود نیست."
+    "validity_scope": "An exploratory instance estimate in a single slice; instance-level ground truth is not available in BRISC."
   },
   {
     "feature_id": "F12",
     "algorithm_id": "F12_A",
-    "algorithm_name_en": "Distance-based rim/core intensity contrast",
+    "algorithm_name": "Distance-based rim/core intensity contrast",
     "output_columns": [
       "F12_A_core_median",
       "F12_A_dynamic_range",
@@ -429,7 +413,7 @@
   {
     "feature_id": "F12",
     "algorithm_id": "F12_B",
-    "algorithm_name_en": "Otsu bright-region topology",
+    "algorithm_name": "Otsu bright-region topology",
     "output_columns": [
       "F12_B_bright_component_count",
       "F12_B_bright_fraction",
