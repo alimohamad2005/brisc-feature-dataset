@@ -1,30 +1,90 @@
 <p align="center"><img src="assets/BRISC2_banner.svg" alt="BRISC 2 feature dataset" width="100%"></p>
 
-# BRISC 2027 feature dataset
+# BRISC 2: A Quantitative Descriptor Dataset for Brain Tumor Analysis Using Magnetic Resonance Imaging
 
-A reproducible descriptor extension of the public BRISC 2025 brain tumor MRI dataset. This repository brings together the curated measurement tables, duplicate-handling pipeline, feature extraction code, validation records and a manuscript framework for a Data Descriptor.
+BRISC 2 is an image-level quantitative descriptor resource derived from contrast-enhanced T1-weighted brain MRI scans and tumor masks. It provides reproducible, two-dimensional, pixel-based measurements across nine descriptor families and 18 algorithms. The public data release is hosted on Kaggle as **BRISC 2027**.
 
+| Curated image–mask pairs | Training | Test | Descriptor families | Algorithms | Full outputs | Compact outputs |
+|---:|---:|---:|---:|---:|---:|---:|
+| 4,550 | 3,797 | 753 | 9 | 18 | 72 | 18 |
 
-| Curated images | Training | Test | Feature families | Algorithms | 
-|---:|---:|---:|---:|---:|
-| 4,550 | 3,797 | 753 | 9 | 18 |
+## Data release
 
-## Start with the data
+The five final data files are provided in [`release/`](release/). Use the CSV files as the primary source of quantitative measurements.
 
-- [features_18.csv](data/features_18.csv): one declared representative measurement per algorithm.
-- [features_72.csv](data/features_72.csv): all registered measurements, with the image-sector category encoded numerically.
-- Each table also has four metadata columns: sample ID, split, tumor label and image plane. These are not additional predictors. Use only the declared measurement columns as X and the inherited tumor label as y.
-- Blank numeric cells represent undefined measurements. Fit imputation and any learned preprocessing on training data only. The sector code is categorical, not ordinal; its mapping and units are in [columns.json](pipeline/columns.json).
+| File | Contents | Purpose |
+|---|---|---|
+| [`brisc2027_descriptors_full_72.csv`](release/brisc2027_descriptors_full_72.csv) | 4,550 rows; 76 columns | All 72 descriptor outputs and four metadata fields. |
+| [`brisc2027_descriptors_compact_18.csv`](release/brisc2027_descriptors_compact_18.csv) | 4,550 rows; 22 columns | 18 predefined representative outputs, one per algorithm, and the same four metadata fields. |
+| [`brisc2027_descriptor_dictionary.json`](release/brisc2027_descriptor_dictionary.json) | Definitions and metadata for 72 outputs | Documents descriptor families, algorithms, output columns, units, calculation details, limitations, and missing-value rules. |
+| [`brisc2027_descriptor_summaries_gemma-e4b.jsonl`](release/brisc2027_descriptor_summaries_gemma-e4b.jsonl) | 4,550 JSONL records | One image-linked English descriptor summary per retained image, generated using Gemma E4B. |
+| [`brisc2027_descriptor_summaries_qwen-4b.jsonl`](release/brisc2027_descriptor_summaries_qwen-4b.jsonl) | 4,550 JSONL records | One image-linked English descriptor summary per retained image, generated using Qwen 4B. |
 
-The 18-column summary was selected for interpretability, not by choosing high-performing test results. It is not the earlier 27-output algorithm-A benchmark.
+The two JSONL files contain **9,100 summaries in total**, with one summary from each model for every retained image. Each line is an independent JSON record. The `sample_id` field links each summary to the corresponding CSV record. The `descriptor_summary` field contains the rendered text; `model_text` preserves the constrained sentence frame, and `provenance` records model and generation information.
 
-## English captions
+The summaries express the same 18 predefined representative measurements included in the compact CSV. They are optional textual representations of existing measurements, not additional descriptors, annotations, or clinical interpretations. The models do not add or alter the numeric values: a deterministic rendering step inserts and checks the source measurements.
 
-The [caption release](captions/representative-18/) provides two captions per retained image (9,100 total), with 4,550 each from [Gemma E4B](captions/representative-18/gemma-e4b.jsonl.gz) and [Qwen 4B](captions/representative-18/qwen-4b.jsonl.gz). Each caption covers all nine feature families using one predefined representative measurement from each of the 18 algorithms. The models produce sentence frames under a restricted grammar; the renderer inserts and verifies exact source values. Join the compressed JSON Lines files to either feature table on `sample_id`. The [comparison](captions/representative-18/comparison.json) summarizes coverage and wording. Captions supplement the numeric tables and carry no clinical interpretation.
+### Loading the released files
 
-## Run the pipeline
+```python
+import pandas as pd
 
-Use Python 3.12 or 3.13. Install from the repository root:
+full = pd.read_csv("release/brisc2027_descriptors_full_72.csv")
+compact = pd.read_csv("release/brisc2027_descriptors_compact_18.csv")
+gemma = pd.read_json(
+    "release/brisc2027_descriptor_summaries_gemma-e4b.jsonl",
+    lines=True,
+)
+qwen = pd.read_json(
+    "release/brisc2027_descriptor_summaries_qwen-4b.jsonl",
+    lines=True,
+)
+
+# Example: attach Gemma summaries to the full descriptor table
+full_with_summaries = full.merge(
+    gemma[["sample_id", "descriptor_summary"]],
+    on="sample_id",
+    how="left",
+)
+```
+
+## Descriptor families
+
+The 18 algorithms comprise paired basic (A) and complementary (B) implementations for nine families:
+
+| Code | Descriptor family |
+|---|---|
+| F02 | Image-space location |
+| F03 | Two-dimensional size |
+| F04 | Shape |
+| F05 | Boundary characteristics |
+| F06 | Intensity and texture |
+| F07 | Internal architecture proxies |
+| F08 | Relative T1 intensity |
+| F12 | Postcontrast appearance |
+| F19 | Slice components and distance peaks |
+
+The 18-output compact table contains one predefined representative measurement per algorithm. The representatives were defined for interpretability and were not selected using test-set performance. The classification benchmarks described below use the **72-output full representation**, not the compact 18-output table.
+
+## Data interpretation
+
+Both CSV files contain four metadata columns: `sample_id`, `split`, `tumor_label`, and `plane_label`. These fields identify and organize records; they are not descriptor predictors. For classification, use the descriptor columns as `X` and `tumor_label` as `y`.
+
+- The full table has 72 descriptor outputs: 71 numerical outputs and one categorical output, `F02_A_sector_code`.
+- Treat `F02_A_sector_code` as a nominal category (UL=0, UR=1, DL=2, DR=3), not as an ordinal or continuous measurement.
+- Empty numeric cells indicate undefined or non-computable measurements, not zero. Fit imputation and other learned preprocessing on training data only.
+- Measurements are two-dimensional and pixel-based. They are not physical dimensions, three-dimensional volumes, anatomical labels, or diagnostic findings.
+- Relative T1 intensity and postcontrast appearance are calculated from the available image. They do not establish enhancement relative to a paired precontrast scan.
+
+## Data curation
+
+The source segmentation resource contained 4,793 image–mask pairs. Exact-image auditing identified 124 duplicate groups: 109 groups contained identical grayscale images with differing masks, and all 228 pairs in those groups were excluded. In 15 groups, both the images and masks were identical; one pair per group was retained and 15 redundant copies were removed. The resulting cohort contains 4,550 image-unique pairs: 3,797 training and 753 test images.
+
+Mask values greater than 127 were treated as foreground for this project. This is the declared mask-reading convention used in this work, not a threshold attributed to the original BRISC annotation protocol. Image-level uniqueness was established under the exact-pixel criterion; patient-level independence was not established because patient identifiers are unavailable.
+
+## Reproduce the extraction pipeline
+
+Use Python 3.12 or 3.13. Install the dependencies from the repository root:
 
 ```bash
 python -m pip install -r requirements.txt
@@ -33,7 +93,7 @@ python pipeline/find_duplicates.py
 python pipeline/calculate_features.py
 ```
 
-The source download is the official BRISC archive and is checked against its recorded checksum. Original MRI images and masks remain hosted by their source repository; the final derived tables are tracked here. After download, the layout is:
+The existing code filenames and entry points are unchanged. The downloader retrieves the configured source archive and checks it against its recorded checksum. The source layout after download is:
 
 ```text
 data/source/segmentation_task/
@@ -45,84 +105,80 @@ data/source/segmentation_task/
     └── masks/
 ```
 
-Both splits must be scanned together to find duplicates crossing training and test. The first script writes three folders under `work/duplicates`: equal-mask duplicates, differing-mask duplicates and the clean cohort. Only one member of an equal-mask group is retained; all differing-mask groups are excluded. The second script uses that clean cohort and writes two CSVs under `work/features`. Neither script modifies input images or generates HTML.
+Both splits must be scanned together to detect duplicates crossing the training and test partitions. `pipeline/find_duplicates.py` writes the duplicate-audit groups and clean cohort under `work/duplicates/`. `pipeline/calculate_features.py` extracts the descriptors from the clean cohort and writes the generated tables under `work/features/`. These are working outputs; the five curated, final release files are stored separately in `release/`. The scripts do not modify the input images or masks.
 
-For a source dataset already on disk:
+For a source dataset already on disk, pass its segmentation directory explicitly:
 
 ```bash
 python pipeline/find_duplicates.py --input "/path/to/segmentation_task"
 python pipeline/calculate_features.py --input "work/duplicates/03_clean"
 ```
 
-## Validation and example use
+## Technical validation
 
-The original 4,793 segmentation pairs contained 124 exact-grayscale duplicate groups: 109 with differing binary masks and 15 with matching binary masks. The retained cohort is image-unique under that criterion; it is not established as patient-independent. Threshold >127 is this project's declared mask-reading convention, not an attributed BRISC-author threshold. Direct native-pixel comparison on the duplicate groups also found identical images and differing masks in the same 109 groups.
+The final implementation underwent 3,551 numerical checks across the 72 outputs, with no failures in the final validation set. Perturbation experiments examined 360 images under seven controlled conditions, including mask erosion and dilation, Gaussian noise, intensity gains, and an intensity offset. These checks characterize implementation behavior and sensitivity to controlled input changes; they do not establish clinical diagnostic accuracy.
 
-Numerical verification covered 3,551 checks without a final failure. Perturbation analysis used 360 unique images and seven scenarios. Engineering checks establish computational behavior, not clinical diagnostic accuracy. Feature-family sensitivity and limitations are retained in [validation](validation/).
+### Classification utility experiments
 
-| Classifier | Features accuracy | Image appearance accuracy | Combined accuracy |
-|---|---:|---:|---:|
-| Gradient boosting | 95.35% | 94.95% | 97.21% |
-| Random forest | 91.50% | 90.70% | 94.16% |
+Three input modes were compared using gradient boosting (GB) and random forest (RF): the 72 descriptors, classical image-appearance features, and their combination. All conditions used the same 3,797 training images, five training-only cross-validation folds, and 753 test images.
 
-![Two classifier comparison](figures/two_classifiers.png)
+| Model | Input | Accuracy (%) | Macro F1 |
+|---|---|---:|---:|
+| Gradient boosting | 72 descriptors | 95.35 | 0.9525 |
+| Gradient boosting | Image appearance | 94.95 | 0.9456 |
+| Gradient boosting | Combined | 97.21 | 0.9711 |
+| Random forest | 72 descriptors | 91.50 | 0.9147 |
+| Random forest | Image appearance | 90.70 | 0.9009 |
+| Random forest | Combined | 94.16 | 0.9404 |
 
-These experiments use the same 3,797 training images, five training-only CV folds and 753 test images. Image appearance means whole-image plus supplied-mask ROI HOG/intensity representations followed by training-only PCA64. Fusion improved macro-F1 within both classifiers; descriptor-only versus image-only differences were inconclusive. Paired 95% image-bootstrap intervals are exploratory, conditional on fitted models, and not multiplicity-adjusted. The test had already been inspected, patient IDs are unavailable, and no independent external cohort was evaluated. The classification benchmarks do not use LLMs or captions.
+The image-appearance comparator uses handcrafted HOG and intensity features from the whole image and a mask-localized crop, followed by training-fold PCA. It is not a neural image encoder or a mask-independent workflow. The combined representation performed best under these specific experimental conditions. The test set had been examined in earlier project analyses; the comparisons are exploratory, image-level evaluations. Patient-level independence and external validation were not established. The caption summaries were not used in these classification experiments.
 
-The full frozen benchmark scripts, inputs, folds and provenance are in [reproducibility/experiment_snapshot.zip](reproducibility/experiment_snapshot.zip). Its historical protocol statements are preserved. Use the original unencoded sector value in that snapshot when reproducing the benchmarks, rather than silently substituting the encoded sharing table. A compact sharing table and a frozen experiment input are intentionally distinguished.
+The frozen benchmark scripts, inputs, folds, settings, predictions, and provenance are available in [`reproducibility/experiment_snapshot.zip`](reproducibility/experiment_snapshot.zip). The compact 18-output table is a separate sharing representation and was not used in these benchmarks.
 
 ## Clinical review
 
-The physician assessment was conducted by Reza Barati (School of Medicine, Iran University of Medical Sciences, Tehran, Iran). R.B. provided clinical expertise and conducted the physician assessment of the descriptor outputs. The assessment covered 450 descriptor-family entries across 50 images and nine descriptor families, with 422 entries approved and 28 rejected. The reported assessment date was 10 October 2026. The aggregate results are documented in the [review summary](clinical_review/review_summary.json). No individual decision files or independent-reader design were available. Accordingly, inter-rater agreement and diagnostic accuracy were not assessed or inferred.
+Reza Barati (School of Medicine, Iran University of Medical Sciences, Tehran, Iran) provided clinical expertise and conducted the physician assessment of the descriptor outputs. The assessment covered 450 descriptor-family entries across 50 images and nine families: 422 entries were approved and 28 were rejected. The reported assessment date was 10 October 2026. Aggregate results are documented in [`clinical_review/review_summary.json`](clinical_review/review_summary.json). This review is qualitative expert feedback; it is not an assessment of diagnostic accuracy or inter-rater agreement.
 
 ## Repository map
 
 ```text
-pipeline/          Runnable duplicate and descriptor extraction code
-data/              Final 18- and 72-measurement sharing tables
-captions/          Paired English captions, comparison and generation code
-metadata/          Definitions, source pairing audit and frozen training folds
-validation/        Numerical and perturbation records
-benchmarks/        Six input/classifier conditions and paired comparisons
-clinical_review/   Aggregate review documentation
-provenance/        Source repository license evidence
-release/           Final BRISC 2 deliverables, key outputs and value-added resources
-reproducibility/   Frozen experiment snapshot
-figures/           Cohort, image-mask examples and utility comparison
+assets/             Repository banner and visual assets
+pipeline/           Runnable duplicate-audit and descriptor-extraction code
+data/               Downloaded source images and masks
+work/               Generated duplicate-audit and extraction intermediates
+release/            Final CSV, JSON dictionary, and model-specific JSONL files
+captions/           Summary-generation and comparison code
+metadata/           Definitions, source-pairing audit, and frozen training folds
+validation/         Numerical and perturbation validation records
+benchmarks/         Benchmark configurations and paired comparisons
+clinical_review/   Aggregate physician-review documentation
+provenance/         Source-repository license evidence
+reproducibility/    Frozen benchmark experiment snapshot
+figures/            Cohort, image-mask, distribution, and utility figures
 ```
 
-## Source and rights
+## Citation and source data
 
-This is a derived descriptor dataset based on the original BRISC MRI images and tumor masks, not a newly acquired clinical cohort. Please cite the following resources when using this repository or its derived data:
+If you use BRISC 2 or its derived measurements, cite the BRISC 2 manuscript once its publication details are available, the BRISC 2027 data release, and the original BRISC resource from which the images and masks were derived.
 
-1. **Original BRISC article**
+1. **Original BRISC article (source dataset)**  
+   Fateh, A. et al. *BRISC: Annotated Dataset for Brain Tumor Segmentation and Classification*. Scientific Data 13, 361 (2026).  
+   [DOI: 10.1038/s41597-026-06753-y](https://doi.org/10.1038/s41597-026-06753-y)
 
-   Fateh, A., Rezvani, Y., Moayedi, S., et al. *BRISC: Annotated Dataset for Brain Tumor Segmentation and Classification*. Scientific Data 13, 361 (2026).
+2. **BRISC 2027 dataset (Kaggle)**  
+   *BRISC 2027: A Quantitative Descriptor Dataset for Brain Tumor Analysis Using MRI*.  
+   [DOI: 10.34740/kaggle/ds/13586103](https://doi.org/10.34740/kaggle/ds/13586103)
 
-   [https://doi.org/10.1038/s41597-026-06753-y](https://doi.org/10.1038/s41597-026-06753-y)
+3. **Original BRISC 2025 dataset (Kaggle)**  
+   *BRISC 2025: Annotated Dataset for Brain Tumor Image Segmentation and Classification*.  
+   [Kaggle DOI: 10.34740/kaggle/ds/7632487](https://doi.org/10.34740/kaggle/ds/7632487)
 
-2. **BRISC 2027 dataset**
+4. **Original BRISC dataset (Figshare)**  
+   [Figshare DOI: 10.6084/m9.figshare.30533120.v1](https://doi.org/10.6084/m9.figshare.30533120.v1)  
+   The original BRISC 2025 images and masks can also be downloaded from this Figshare record.
 
-   *BRISC 2027: A Quantitative Descriptor Dataset for Brain Tumor Analysis Using MRI.*
+The updated image files are available from the **BRISC 2027 Kaggle release** listed above. The BRISC 2025 Kaggle and Figshare records are retained as references to the original source dataset and as an alternative download route for the original images and masks.
 
-   [https://doi.org/10.34740/kaggle/ds/13586103](https://doi.org/10.34740/kaggle/ds/13586103)
+The original BRISC source repository specifies the **Creative Commons Attribution 4.0 International (CC BY 4.0)** license. The original article and Figshare record also identify CC BY 4.0. Please provide attribution and indicate modifications when reusing the original images and masks. The source manifest was matched against the local manifest, and all 15,586 source files were verified. Original image and mask pixel data were not edited; the project adds curation decisions, quantitative measurements, documentation, and validation outputs. See [`provenance/source_license_verification.json`](provenance/source_license_verification.json).
 
-3. **Original BRISC 2025 dataset (Kaggle)**
-
-   *BRISC 2025: Annotated Dataset for Brain Tumor Image Segmentation and Classification.*
-
-   [https://doi.org/10.34740/kaggle/ds/7632487](https://doi.org/10.34740/kaggle/ds/7632487)
-
-4. **Original BRISC 2025 dataset (Figshare)**
-
-   *BRISC: Annotated Dataset for Brain Tumor Segmentation and Classification.*
-
-   [https://doi.org/10.6084/m9.figshare.30533120.v1](https://doi.org/10.6084/m9.figshare.30533120.v1)
-
-   The original BRISC 2025 images and masks can also be downloaded from this Figshare repository.
-
-The original BRISC source repository specifies the **Creative Commons Attribution 4.0 International (CC BY 4.0)** license. The original article and Figshare dataset record also specify CC BY 4.0. Please provide appropriate attribution and indicate any modifications when using the original resources.
-
-The source manifest matches the local source manifest, and all 15,586 source files were verified against it. Original images and masks were not edited. New measurements, curation decisions and validation outputs are the changes introduced by this project. See [source license evidence](provenance/source_license_verification.json).
-
-No separate software or data license has been assigned on behalf of the authors for the newly derived project outputs. Private repository access is a working arrangement; it does not replace a persistent data deposit or reviewer access for journal submission.
+No separate software or data license is assigned here on behalf of the authors for the derived project outputs. Consult the linked source records for the terms that apply to the original data.
