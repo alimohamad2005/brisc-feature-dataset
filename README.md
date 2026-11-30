@@ -1,10 +1,9 @@
 <p align="center"><img src="assets/BRISC2_banner.svg" alt="BRISC 2 feature dataset" width="100%"></p>
 
-# BRISC feature dataset
+# BRISC 2027 feature dataset
 
-A reproducible descriptor extension of the public BRISC brain tumor MRI dataset. This repository brings together the curated measurement tables, duplicate-handling pipeline, feature extraction code, validation records and a manuscript framework for a Data Descriptor.
+A reproducible descriptor extension of the public BRISC 2025 brain tumor MRI dataset. This repository brings together the curated measurement tables, duplicate-handling pipeline, feature extraction code, validation records and a manuscript framework for a Data Descriptor.
 
-[راهنمای فارسی](README.fa.md) · [Manuscript](manuscript/DATA_DESCRIPTOR.md) · [Column definitions](pipeline/columns.json) · [Clinical review](clinical_review/REVIEW_RECORD_FA.md) · [English captions](captions/representative-18/)
 
 | Curated images | Training | Test | Feature families | Algorithms | 
 |---:|---:|---:|---:|---:|
@@ -74,7 +73,7 @@ The full frozen benchmark scripts, inputs, folds and provenance are in [reproduc
 
 ## Clinical review
 
-The project owner reports that Dr رضا مسیبت and Dr مهری فراهانی, both described as subspecialists in endocrinology and oncology, reviewed 50 images and approved all nine feature families and the calculations presented. The reported review date is 10 October 2026. [The review record](clinical_review/review_summary.json) specifies the aggregate nature of this information. No individual reading logs, independent-reader design or diagnostic accuracy estimates are inferred.
+The physician assessment was conducted by Reza Barati (School of Medicine, Iran University of Medical Sciences, Tehran, Iran). R.B. provided clinical expertise and conducted the physician assessment of the descriptor outputs. The assessment covered 450 descriptor-family entries across 50 images and nine descriptor families, with 422 entries approved and 28 rejected. The reported assessment date was 10 October 2026. The aggregate results are documented in the [review summary](clinical_review/review_summary.json). No individual decision files or independent-reader design were available. Accordingly, inter-rater agreement and diagnostic accuracy were not assessed or inferred.
 
 ## Repository map
 
@@ -86,14 +85,44 @@ metadata/          Definitions, source pairing audit and frozen training folds
 validation/        Numerical and perturbation records
 benchmarks/        Six input/classifier conditions and paired comparisons
 clinical_review/   Aggregate review documentation
-manuscript/        Scientific Data manuscript framework and journal notes
 provenance/        Source repository license evidence
+release/           Final BRISC 2 deliverables, key outputs and value-added resources
 reproducibility/   Frozen experiment snapshot
 figures/           Cohort, image-mask examples and utility comparison
 ```
 
 ## Source and rights
 
-This is a derived descriptor dataset, not a newly acquired clinical cohort. Cite Fateh et al., *BRISC: Annotated Dataset for Brain Tumor Segmentation and Classification*, Scientific Data 13, 361 (2026), [doi:10.1038/s41597-026-06753-y](https://doi.org/10.1038/s41597-026-06753-y), and the [source dataset version](https://doi.org/10.6084/m9.figshare.30533120.v1).
+This is a derived descriptor dataset based on the original BRISC MRI images and tumor masks, not a newly acquired clinical cohort. Please cite the following resources when using this repository or its derived data:
 
-The source repository states [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Its manifest matches the local source manifest, and all 15,586 source files were verified against it. New measurements, curation decisions and validation outputs are the changes made by this project; original images and masks were not edited. See [source license evidence](provenance/source_license_verification.json). No new software/data license has been assigned on behalf of the authors. Private repository access is a working arrangement; it does not replace a persistent data deposit or reviewer access for journal submission.
+1. **Original BRISC article**
+
+   Fateh, A., Rezvani, Y., Moayedi, S., et al. *BRISC: Annotated Dataset for Brain Tumor Segmentation and Classification*. Scientific Data 13, 361 (2026).
+
+   [https://doi.org/10.1038/s41597-026-06753-y](https://doi.org/10.1038/s41597-026-06753-y)
+
+2. **BRISC 2027 dataset**
+
+   *BRISC 2027: A Quantitative Descriptor Dataset for Brain Tumor Analysis Using MRI.*
+
+   [https://doi.org/10.34740/kaggle/ds/13586103](https://doi.org/10.34740/kaggle/ds/13586103)
+
+3. **Original BRISC 2025 dataset (Kaggle)**
+
+   *BRISC 2025: Annotated Dataset for Brain Tumor Image Segmentation and Classification.*
+
+   [https://doi.org/10.34740/kaggle/ds/7632487](https://doi.org/10.34740/kaggle/ds/7632487)
+
+4. **Original BRISC 2025 dataset (Figshare)**
+
+   *BRISC: Annotated Dataset for Brain Tumor Segmentation and Classification.*
+
+   [https://doi.org/10.6084/m9.figshare.30533120.v1](https://doi.org/10.6084/m9.figshare.30533120.v1)
+
+   The original BRISC 2025 images and masks can also be downloaded from this Figshare repository.
+
+The original BRISC source repository specifies the **Creative Commons Attribution 4.0 International (CC BY 4.0)** license. The original article and Figshare dataset record also specify CC BY 4.0. Please provide appropriate attribution and indicate any modifications when using the original resources.
+
+The source manifest matches the local source manifest, and all 15,586 source files were verified against it. Original images and masks were not edited. New measurements, curation decisions and validation outputs are the changes introduced by this project. See [source license evidence](provenance/source_license_verification.json).
+
+No separate software or data license has been assigned on behalf of the authors for the newly derived project outputs. Private repository access is a working arrangement; it does not replace a persistent data deposit or reviewer access for journal submission.
