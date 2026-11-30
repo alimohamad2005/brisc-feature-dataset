@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/banner.svg" alt="BRISC feature dataset" width="100%"></p>
+<p align="center"><img src="assets/BRISC2_banner.svg" alt="BRISC 2 feature dataset" width="100%"></p>
 
 # BRISC feature dataset
 
