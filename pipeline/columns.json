@@ -103,8 +103,7 @@
   "definitions": [
     {
       "feature_id": "F02",
-      "family_en": "Image-space location",
-      "family_fa": "موقعیت در تصویر",
+      "family": "Image-space location",
       "algorithm_id": "F02_A",
       "output_column": "F02_A_centroid_x_norm",
       "unit": "dimensionless",
@@ -117,8 +116,7 @@
     },
     {
       "feature_id": "F02",
-      "family_en": "Image-space location",
-      "family_fa": "موقعیت در تصویر",
+      "family": "Image-space location",
       "algorithm_id": "F02_A",
       "output_column": "F02_A_centroid_y_norm",
       "unit": "dimensionless",
@@ -131,8 +129,7 @@
     },
     {
       "feature_id": "F02",
-      "family_en": "Image-space location",
-      "family_fa": "موقعیت در تصویر",
+      "family": "Image-space location",
       "algorithm_id": "F02_A",
       "output_column": "F02_A_sector_code",
       "unit": "category",
@@ -151,8 +148,7 @@
     },
     {
       "feature_id": "F02",
-      "family_en": "Image-space location",
-      "family_fa": "موقعیت در تصویر",
+      "family": "Image-space location",
       "algorithm_id": "F02_B",
       "output_column": "F02_B_median_x_norm",
       "unit": "dimensionless",
@@ -165,8 +161,7 @@
     },
     {
       "feature_id": "F02",
-      "family_en": "Image-space location",
-      "family_fa": "موقعیت در تصویر",
+      "family": "Image-space location",
       "algorithm_id": "F02_B",
       "output_column": "F02_B_median_y_norm",
       "unit": "dimensionless",
@@ -179,8 +174,7 @@
     },
     {
       "feature_id": "F02",
-      "family_en": "Image-space location",
-      "family_fa": "موقعیت در تصویر",
+      "family": "Image-space location",
       "algorithm_id": "F02_B",
       "output_column": "F02_B_midline_distance_norm",
       "unit": "dimensionless",
@@ -193,8 +187,7 @@
     },
     {
       "feature_id": "F02",
-      "family_en": "Image-space location",
-      "family_fa": "موقعیت در تصویر",
+      "family": "Image-space location",
       "algorithm_id": "F02_B",
       "output_column": "F02_B_radial_distance_norm",
       "unit": "dimensionless",
@@ -207,8 +200,7 @@
     },
     {
       "feature_id": "F03",
-      "family_en": "2D pixel size",
-      "family_fa": "اندازه دوبعدی پیکسلی",
+      "family": "2D pixel size",
       "algorithm_id": "F03_A",
       "output_column": "F03_A_area_px2",
       "unit": "pixel2",
@@ -221,8 +213,7 @@
     },
     {
       "feature_id": "F03",
-      "family_en": "2D pixel size",
-      "family_fa": "اندازه دوبعدی پیکسلی",
+      "family": "2D pixel size",
       "algorithm_id": "F03_A",
       "output_column": "F03_A_brain_area_fraction",
       "unit": "fraction",
@@ -235,8 +226,7 @@
     },
     {
       "feature_id": "F03",
-      "family_en": "2D pixel size",
-      "family_fa": "اندازه دوبعدی پیکسلی",
+      "family": "2D pixel size",
       "algorithm_id": "F03_B",
       "output_column": "F03_B_bbox_height_px",
       "unit": "pixel",
@@ -249,8 +239,7 @@
     },
     {
       "feature_id": "F03",
-      "family_en": "2D pixel size",
-      "family_fa": "اندازه دوبعدی پیکسلی",
+      "family": "2D pixel size",
       "algorithm_id": "F03_B",
       "output_column": "F03_B_bbox_width_px",
       "unit": "pixel",
@@ -263,8 +252,7 @@
     },
     {
       "feature_id": "F03",
-      "family_en": "2D pixel size",
-      "family_fa": "اندازه دوبعدی پیکسلی",
+      "family": "2D pixel size",
       "algorithm_id": "F03_B",
       "output_column": "F03_B_equivalent_diameter_px",
       "unit": "pixel",
@@ -277,8 +265,7 @@
     },
     {
       "feature_id": "F03",
-      "family_en": "2D pixel size",
-      "family_fa": "اندازه دوبعدی پیکسلی",
+      "family": "2D pixel size",
       "algorithm_id": "F03_B",
       "output_column": "F03_B_major_axis_px",
       "unit": "pixel",
@@ -291,8 +278,7 @@
     },
     {
       "feature_id": "F03",
-      "family_en": "2D pixel size",
-      "family_fa": "اندازه دوبعدی پیکسلی",
+      "family": "2D pixel size",
       "algorithm_id": "F03_B",
       "output_column": "F03_B_minor_axis_px",
       "unit": "pixel",
@@ -305,8 +291,7 @@
     },
     {
       "feature_id": "F04",
-      "family_en": "2D mask shape",
-      "family_fa": "شکل ماسک دوبعدی",
+      "family": "2D mask shape",
       "algorithm_id": "F04_A",
       "output_column": "F04_A_aspect_ratio",
       "unit": "dimensionless",
@@ -319,8 +304,7 @@
     },
     {
       "feature_id": "F04",
-      "family_en": "2D mask shape",
-      "family_fa": "شکل ماسک دوبعدی",
+      "family": "2D mask shape",
       "algorithm_id": "F04_A",
       "output_column": "F04_A_circularity",
       "unit": "dimensionless",
@@ -333,8 +317,7 @@
     },
     {
       "feature_id": "F04",
-      "family_en": "2D mask shape",
-      "family_fa": "شکل ماسک دوبعدی",
+      "family": "2D mask shape",
       "algorithm_id": "F04_A",
       "output_column": "F04_A_eccentricity",
       "unit": "dimensionless",
@@ -347,8 +330,7 @@
     },
     {
       "feature_id": "F04",
-      "family_en": "2D mask shape",
-      "family_fa": "شکل ماسک دوبعدی",
+      "family": "2D mask shape",
       "algorithm_id": "F04_A",
       "output_column": "F04_A_solidity",
       "unit": "dimensionless",
@@ -361,8 +343,7 @@
     },
     {
       "feature_id": "F04",
-      "family_en": "2D mask shape",
-      "family_fa": "شکل ماسک دوبعدی",
+      "family": "2D mask shape",
       "algorithm_id": "F04_B",
       "output_column": "F04_B_fd1",
       "unit": "dimensionless",
@@ -375,8 +356,7 @@
     },
     {
       "feature_id": "F04",
-      "family_en": "2D mask shape",
-      "family_fa": "شکل ماسک دوبعدی",
+      "family": "2D mask shape",
       "algorithm_id": "F04_B",
       "output_column": "F04_B_fd10",
       "unit": "dimensionless",
@@ -389,8 +369,7 @@
     },
     {
       "feature_id": "F04",
-      "family_en": "2D mask shape",
-      "family_fa": "شکل ماسک دوبعدی",
+      "family": "2D mask shape",
       "algorithm_id": "F04_B",
       "output_column": "F04_B_fd2",
       "unit": "dimensionless",
@@ -403,8 +382,7 @@
     },
     {
       "feature_id": "F04",
-      "family_en": "2D mask shape",
-      "family_fa": "شکل ماسک دوبعدی",
+      "family": "2D mask shape",
       "algorithm_id": "F04_B",
       "output_column": "F04_B_fd3",
       "unit": "dimensionless",
@@ -417,8 +395,7 @@
     },
     {
       "feature_id": "F04",
-      "family_en": "2D mask shape",
-      "family_fa": "شکل ماسک دوبعدی",
+      "family": "2D mask shape",
       "algorithm_id": "F04_B",
       "output_column": "F04_B_fd4",
       "unit": "dimensionless",
@@ -431,8 +408,7 @@
     },
     {
       "feature_id": "F04",
-      "family_en": "2D mask shape",
-      "family_fa": "شکل ماسک دوبعدی",
+      "family": "2D mask shape",
       "algorithm_id": "F04_B",
       "output_column": "F04_B_fd5",
       "unit": "dimensionless",
@@ -445,8 +421,7 @@
     },
     {
       "feature_id": "F04",
-      "family_en": "2D mask shape",
-      "family_fa": "شکل ماسک دوبعدی",
+      "family": "2D mask shape",
       "algorithm_id": "F04_B",
       "output_column": "F04_B_fd6",
       "unit": "dimensionless",
@@ -459,8 +434,7 @@
     },
     {
       "feature_id": "F04",
-      "family_en": "2D mask shape",
-      "family_fa": "شکل ماسک دوبعدی",
+      "family": "2D mask shape",
       "algorithm_id": "F04_B",
       "output_column": "F04_B_fd7",
       "unit": "dimensionless",
@@ -473,8 +447,7 @@
     },
     {
       "feature_id": "F04",
-      "family_en": "2D mask shape",
-      "family_fa": "شکل ماسک دوبعدی",
+      "family": "2D mask shape",
       "algorithm_id": "F04_B",
       "output_column": "F04_B_fd8",
       "unit": "dimensionless",
@@ -487,8 +460,7 @@
     },
     {
       "feature_id": "F04",
-      "family_en": "2D mask shape",
-      "family_fa": "شکل ماسک دوبعدی",
+      "family": "2D mask shape",
       "algorithm_id": "F04_B",
       "output_column": "F04_B_fd9",
       "unit": "dimensionless",
@@ -501,8 +473,7 @@
     },
     {
       "feature_id": "F04",
-      "family_en": "2D mask shape",
-      "family_fa": "شکل ماسک دوبعدی",
+      "family": "2D mask shape",
       "algorithm_id": "F04_B",
       "output_column": "F04_B_hu1",
       "unit": "signed log10 moment",
@@ -515,8 +486,7 @@
     },
     {
       "feature_id": "F04",
-      "family_en": "2D mask shape",
-      "family_fa": "شکل ماسک دوبعدی",
+      "family": "2D mask shape",
       "algorithm_id": "F04_B",
       "output_column": "F04_B_hu2",
       "unit": "signed log10 moment",
@@ -529,8 +499,7 @@
     },
     {
       "feature_id": "F04",
-      "family_en": "2D mask shape",
-      "family_fa": "شکل ماسک دوبعدی",
+      "family": "2D mask shape",
       "algorithm_id": "F04_B",
       "output_column": "F04_B_hu3",
       "unit": "signed log10 moment",
@@ -543,8 +512,7 @@
     },
     {
       "feature_id": "F04",
-      "family_en": "2D mask shape",
-      "family_fa": "شکل ماسک دوبعدی",
+      "family": "2D mask shape",
       "algorithm_id": "F04_B",
       "output_column": "F04_B_hu4",
       "unit": "signed log10 moment",
@@ -557,8 +525,7 @@
     },
     {
       "feature_id": "F04",
-      "family_en": "2D mask shape",
-      "family_fa": "شکل ماسک دوبعدی",
+      "family": "2D mask shape",
       "algorithm_id": "F04_B",
       "output_column": "F04_B_hu5",
       "unit": "signed log10 moment",
@@ -571,8 +538,7 @@
     },
     {
       "feature_id": "F04",
-      "family_en": "2D mask shape",
-      "family_fa": "شکل ماسک دوبعدی",
+      "family": "2D mask shape",
       "algorithm_id": "F04_B",
       "output_column": "F04_B_hu6",
       "unit": "signed log10 moment",
@@ -585,8 +551,7 @@
     },
     {
       "feature_id": "F04",
-      "family_en": "2D mask shape",
-      "family_fa": "شکل ماسک دوبعدی",
+      "family": "2D mask shape",
       "algorithm_id": "F04_B",
       "output_column": "F04_B_hu7",
       "unit": "signed log10 moment",
@@ -599,8 +564,7 @@
     },
     {
       "feature_id": "F05",
-      "family_en": "Boundary descriptors",
-      "family_fa": "توصیف حاشیه",
+      "family": "Boundary descriptors",
       "algorithm_id": "F05_A",
       "output_column": "F05_A_boundary_gradient_cv",
       "unit": "dimensionless",
@@ -613,8 +577,7 @@
     },
     {
       "feature_id": "F05",
-      "family_en": "Boundary descriptors",
-      "family_fa": "توصیف حاشیه",
+      "family": "Boundary descriptors",
       "algorithm_id": "F05_A",
       "output_column": "F05_A_boundary_gradient_mean",
       "unit": "gray level/pixel",
@@ -627,8 +590,7 @@
     },
     {
       "feature_id": "F05",
-      "family_en": "Boundary descriptors",
-      "family_fa": "توصیف حاشیه",
+      "family": "Boundary descriptors",
       "algorithm_id": "F05_A",
       "output_column": "F05_A_roughness",
       "unit": "dimensionless",
@@ -641,8 +603,7 @@
     },
     {
       "feature_id": "F05",
-      "family_en": "Boundary descriptors",
-      "family_fa": "توصیف حاشیه",
+      "family": "Boundary descriptors",
       "algorithm_id": "F05_B",
       "output_column": "F05_B_multiscale_gradient_heterogeneity",
       "unit": "dimensionless",
@@ -655,8 +616,7 @@
     },
     {
       "feature_id": "F05",
-      "family_en": "Boundary descriptors",
-      "family_fa": "توصیف حاشیه",
+      "family": "Boundary descriptors",
       "algorithm_id": "F05_B",
       "output_column": "F05_B_multiscale_gradient_mean",
       "unit": "gray level/pixel",
@@ -669,8 +629,7 @@
     },
     {
       "feature_id": "F06",
-      "family_en": "Intensity and texture composition",
-      "family_fa": "ترکیب شدت و بافت",
+      "family": "Intensity and texture composition",
       "algorithm_id": "F06_A",
       "output_column": "F06_A_entropy",
       "unit": "bit",
@@ -683,8 +642,7 @@
     },
     {
       "feature_id": "F06",
-      "family_en": "Intensity and texture composition",
-      "family_fa": "ترکیب شدت و بافت",
+      "family": "Intensity and texture composition",
       "algorithm_id": "F06_A",
       "output_column": "F06_A_median",
       "unit": "gray level",
@@ -697,8 +655,7 @@
     },
     {
       "feature_id": "F06",
-      "family_en": "Intensity and texture composition",
-      "family_fa": "ترکیب شدت و بافت",
+      "family": "Intensity and texture composition",
       "algorithm_id": "F06_A",
       "output_column": "F06_A_p10",
       "unit": "gray level",
@@ -711,8 +668,7 @@
     },
     {
       "feature_id": "F06",
-      "family_en": "Intensity and texture composition",
-      "family_fa": "ترکیب شدت و بافت",
+      "family": "Intensity and texture composition",
       "algorithm_id": "F06_A",
       "output_column": "F06_A_p25",
       "unit": "gray level",
@@ -725,8 +681,7 @@
     },
     {
       "feature_id": "F06",
-      "family_en": "Intensity and texture composition",
-      "family_fa": "ترکیب شدت و بافت",
+      "family": "Intensity and texture composition",
       "algorithm_id": "F06_A",
       "output_column": "F06_A_p75",
       "unit": "gray level",
@@ -739,8 +694,7 @@
     },
     {
       "feature_id": "F06",
-      "family_en": "Intensity and texture composition",
-      "family_fa": "ترکیب شدت و بافت",
+      "family": "Intensity and texture composition",
       "algorithm_id": "F06_A",
       "output_column": "F06_A_p90",
       "unit": "gray level",
@@ -753,8 +707,7 @@
     },
     {
       "feature_id": "F06",
-      "family_en": "Intensity and texture composition",
-      "family_fa": "ترکیب شدت و بافت",
+      "family": "Intensity and texture composition",
       "algorithm_id": "F06_B",
       "output_column": "F06_B_cluster1_fraction",
       "unit": "fraction",
@@ -767,8 +720,7 @@
     },
     {
       "feature_id": "F06",
-      "family_en": "Intensity and texture composition",
-      "family_fa": "ترکیب شدت و بافت",
+      "family": "Intensity and texture composition",
       "algorithm_id": "F06_B",
       "output_column": "F06_B_cluster2_fraction",
       "unit": "fraction",
@@ -781,8 +733,7 @@
     },
     {
       "feature_id": "F06",
-      "family_en": "Intensity and texture composition",
-      "family_fa": "ترکیب شدت و بافت",
+      "family": "Intensity and texture composition",
       "algorithm_id": "F06_B",
       "output_column": "F06_B_cluster3_fraction",
       "unit": "fraction",
@@ -795,8 +746,7 @@
     },
     {
       "feature_id": "F06",
-      "family_en": "Intensity and texture composition",
-      "family_fa": "ترکیب شدت و بافت",
+      "family": "Intensity and texture composition",
       "algorithm_id": "F06_B",
       "output_column": "F06_B_glcm_contrast",
       "unit": "dimensionless",
@@ -809,8 +759,7 @@
     },
     {
       "feature_id": "F06",
-      "family_en": "Intensity and texture composition",
-      "family_fa": "ترکیب شدت و بافت",
+      "family": "Intensity and texture composition",
       "algorithm_id": "F06_B",
       "output_column": "F06_B_glcm_correlation",
       "unit": "dimensionless",
@@ -823,8 +772,7 @@
     },
     {
       "feature_id": "F06",
-      "family_en": "Intensity and texture composition",
-      "family_fa": "ترکیب شدت و بافت",
+      "family": "Intensity and texture composition",
       "algorithm_id": "F06_B",
       "output_column": "F06_B_glcm_energy",
       "unit": "dimensionless",
@@ -837,8 +785,7 @@
     },
     {
       "feature_id": "F06",
-      "family_en": "Intensity and texture composition",
-      "family_fa": "ترکیب شدت و بافت",
+      "family": "Intensity and texture composition",
       "algorithm_id": "F06_B",
       "output_column": "F06_B_glcm_homogeneity",
       "unit": "dimensionless",
@@ -851,8 +798,7 @@
     },
     {
       "feature_id": "F07",
-      "family_en": "Internal intensity/texture architecture",
-      "family_fa": "معماری داخلی شدت و بافت",
+      "family": "Internal intensity/texture architecture",
       "algorithm_id": "F07_A",
       "output_column": "F07_A_dark_subregion_count",
       "unit": "count",
@@ -865,8 +811,7 @@
     },
     {
       "feature_id": "F07",
-      "family_en": "Internal intensity/texture architecture",
-      "family_fa": "معماری داخلی شدت و بافت",
+      "family": "Internal intensity/texture architecture",
       "algorithm_id": "F07_A",
       "output_column": "F07_A_dark_subregion_fraction",
       "unit": "fraction",
@@ -879,8 +824,7 @@
     },
     {
       "feature_id": "F07",
-      "family_en": "Internal intensity/texture architecture",
-      "family_fa": "معماری داخلی شدت و بافت",
+      "family": "Internal intensity/texture architecture",
       "algorithm_id": "F07_A",
       "output_column": "F07_A_otsu_threshold",
       "unit": "gray level",
@@ -893,8 +837,7 @@
     },
     {
       "feature_id": "F07",
-      "family_en": "Internal intensity/texture architecture",
-      "family_fa": "معماری داخلی شدت و بافت",
+      "family": "Internal intensity/texture architecture",
       "algorithm_id": "F07_B",
       "output_column": "F07_B_dominant_texture_fraction",
       "unit": "fraction",
@@ -907,8 +850,7 @@
     },
     {
       "feature_id": "F07",
-      "family_en": "Internal intensity/texture architecture",
-      "family_fa": "معماری داخلی شدت و بافت",
+      "family": "Internal intensity/texture architecture",
       "algorithm_id": "F07_B",
       "output_column": "F07_B_high_texture_component_count",
       "unit": "count",
@@ -921,8 +863,7 @@
     },
     {
       "feature_id": "F07",
-      "family_en": "Internal intensity/texture architecture",
-      "family_fa": "معماری داخلی شدت و بافت",
+      "family": "Internal intensity/texture architecture",
       "algorithm_id": "F07_B",
       "output_column": "F07_B_local_variance_cv",
       "unit": "dimensionless",
@@ -935,8 +876,7 @@
     },
     {
       "feature_id": "F07",
-      "family_en": "Internal intensity/texture architecture",
-      "family_fa": "معماری داخلی شدت و بافت",
+      "family": "Internal intensity/texture architecture",
       "algorithm_id": "F07_B",
       "output_column": "F07_B_texture_cluster_entropy",
       "unit": "bit",
@@ -949,8 +889,7 @@
     },
     {
       "feature_id": "F08",
-      "family_en": "Postcontrast T1 intensity relative to estimated foreground",
-      "family_fa": "شدت نسبی T1 پس از تزریق",
+      "family": "Postcontrast T1 intensity relative to estimated foreground",
       "algorithm_id": "F08_A",
       "output_column": "F08_A_tumor_brain_mean_ratio",
       "unit": "dimensionless",
@@ -963,8 +902,7 @@
     },
     {
       "feature_id": "F08",
-      "family_en": "Postcontrast T1 intensity relative to estimated foreground",
-      "family_fa": "شدت نسبی T1 پس از تزریق",
+      "family": "Postcontrast T1 intensity relative to estimated foreground",
       "algorithm_id": "F08_B",
       "output_column": "F08_B_robust_t1_z",
       "unit": "dimensionless",
@@ -977,8 +915,7 @@
     },
     {
       "feature_id": "F12",
-      "family_en": "Postcontrast appearance",
-      "family_fa": "ظاهر پس از تزریق",
+      "family": "Postcontrast appearance",
       "algorithm_id": "F12_A",
       "output_column": "F12_A_core_median",
       "unit": "gray level",
@@ -991,8 +928,7 @@
     },
     {
       "feature_id": "F12",
-      "family_en": "Postcontrast appearance",
-      "family_fa": "ظاهر پس از تزریق",
+      "family": "Postcontrast appearance",
       "algorithm_id": "F12_A",
       "output_column": "F12_A_dynamic_range",
       "unit": "gray level",
@@ -1005,8 +941,7 @@
     },
     {
       "feature_id": "F12",
-      "family_en": "Postcontrast appearance",
-      "family_fa": "ظاهر پس از تزریق",
+      "family": "Postcontrast appearance",
       "algorithm_id": "F12_A",
       "output_column": "F12_A_rim_core_contrast",
       "unit": "dimensionless",
@@ -1019,8 +954,7 @@
     },
     {
       "feature_id": "F12",
-      "family_en": "Postcontrast appearance",
-      "family_fa": "ظاهر پس از تزریق",
+      "family": "Postcontrast appearance",
       "algorithm_id": "F12_A",
       "output_column": "F12_A_rim_median",
       "unit": "gray level",
@@ -1033,8 +967,7 @@
     },
     {
       "feature_id": "F12",
-      "family_en": "Postcontrast appearance",
-      "family_fa": "ظاهر پس از تزریق",
+      "family": "Postcontrast appearance",
       "algorithm_id": "F12_B",
       "output_column": "F12_B_bright_component_count",
       "unit": "count",
@@ -1047,8 +980,7 @@
     },
     {
       "feature_id": "F12",
-      "family_en": "Postcontrast appearance",
-      "family_fa": "ظاهر پس از تزریق",
+      "family": "Postcontrast appearance",
       "algorithm_id": "F12_B",
       "output_column": "F12_B_bright_fraction",
       "unit": "fraction",
@@ -1061,8 +993,7 @@
     },
     {
       "feature_id": "F12",
-      "family_en": "Postcontrast appearance",
-      "family_fa": "ظاهر پس از تزریق",
+      "family": "Postcontrast appearance",
       "algorithm_id": "F12_B",
       "output_column": "F12_B_enclosed_dark_fraction",
       "unit": "fraction",
@@ -1075,8 +1006,7 @@
     },
     {
       "feature_id": "F12",
-      "family_en": "Postcontrast appearance",
-      "family_fa": "ظاهر پس از تزریق",
+      "family": "Postcontrast appearance",
       "algorithm_id": "F12_B",
       "output_column": "F12_B_rim_bright_coverage",
       "unit": "fraction",
@@ -1089,8 +1019,7 @@
     },
     {
       "feature_id": "F19",
-      "family_en": "Slice-level components and distance peaks",
-      "family_fa": "تعداد اجزا و قله‌ها در برش",
+      "family": "Slice-level components and distance peaks",
       "algorithm_id": "F19_A",
       "output_column": "F19_A_component_count",
       "unit": "count",
@@ -1103,8 +1032,7 @@
     },
     {
       "feature_id": "F19",
-      "family_en": "Slice-level components and distance peaks",
-      "family_fa": "تعداد اجزا و قله‌ها در برش",
+      "family": "Slice-level components and distance peaks",
       "algorithm_id": "F19_B",
       "output_column": "F19_B_distance_peak_instance_count",
       "unit": "count",
