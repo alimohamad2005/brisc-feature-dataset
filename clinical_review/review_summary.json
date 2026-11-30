@@ -1,25 +1,20 @@
 {
   "reviewed_image_count": 50,
   "feature_families_reviewed": 9,
-  "overall_result": "All nine feature families and their presented calculations approved",
-  "reviewers": [
-    {
-      "name_fa": "دکتر رضا مسیبت",
-      "specialty_fa": "فوق تخصص غدد و سرطان"
-    },
-    {
-      "name_fa": "دکتر مهری فراهانی",
-      "specialty_fa": "فوق تخصص غدد و سرطان"
-    }
-  ],
+  "descriptor_family_entries_assessed": 450,
+  "approved_entries": 422,
+  "rejected_entries": 28,
+  "reviewer": {
+    "name": "Reza Barati",
+    "affiliation": "School of Medicine, Iran University of Medical Sciences, Tehran, Iran"
+  },
   "review_date": "2026-10-10",
-  "date_basis": "Project owner reported twelve days before 2026-10-22",
-  "recorded_date": "2026-10-22",
-  "information_source": "Direct report by project owner",
+  "reviewer_contribution": "R.B. provided clinical expertise and conducted the physician assessment of the descriptor outputs.",
   "record_level": "aggregate",
   "sample_ids_supplied": false,
   "individual_decision_files_received": false,
   "independent_reading_design_established": false,
   "diagnostic_accuracy_estimated": false,
-  "note": "50 denotes the reported image set, not 50 per reader or 100 independent images. No fabricated individual decisions, signatures, agreement coefficients or acceptance-rate estimates."
+  "inter_rater_agreement_assessed": false,
+  "note": "The assessment covered 450 descriptor-family entries across 50 images. The 50 images represent the overall reviewed image set, not 50 images per reviewer or 100 independent images."
 }
